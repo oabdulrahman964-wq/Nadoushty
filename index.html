@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بوكيه ندوشتي</title>
+<link rel="preload" as="image" href="photo.jpg">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;700&family=Caveat:wght@600&family=Playpen+Sans+Arabic&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#24150c;--ink:#fbeff2;--soft:#c9b8d8;--paper:#e3cbab;--text:#4a2b17;--rose:#8a5a3b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;text-align:center;min-height:100vh}
+h1{font-family:"Aref Ruqaa",serif;font-size:2.3rem;margin:28px 16px 6px}
+p{line-height:1.9}
+.hint{color:var(--soft);margin:0 16px}
+svg{width:100%;max-width:420px;display:block;margin:auto}
+.f{cursor:pointer;outline:none}
+.f .head{transition:transform .3s;transform-box:fill-box;transform-origin:center}
+.f:hover .head,.f:focus-visible .head{transform:scale(1.18)}
+
+.halo{fill:#fff;opacity:0}
+.f .head{opacity:0;transform:scale(.2);transition:.7s}.f.seen .head{opacity:1;transform:scale(1)}.f.seen .bud{display:none}.f:not(.seen):not(.next){cursor:default}
+.f.next .halo{animation:g 1.3s infinite alternate}@keyframes g{to{opacity:.4}}
+button{font:700 1rem Tajawal,sans-serif;background:var(--rose);color:#fff;border:0;border-radius:30px;padding:12px 28px;cursor:pointer}
+#more{margin:8px 0 30px}
+#sheet{position:fixed;inset:0;background:#1a0e06cc;display:none;align-items:center;justify-content:center;padding:22px}
+#sheet.on{display:flex}
+.card{background:var(--paper);color:var(--text);border-radius:6px 28px 6px 28px;padding:26px 22px;max-width:380px;max-height:85%;overflow:auto;animation:o .45s ease}
+.card h2{font-family:"Aref Ruqaa",serif;margin:0 0 6px;color:#b23458}
+.card p{font-size:1.15rem;white-space:pre-line}
+@keyframes o{from{opacity:0;transform:scale(.85) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.letter .card{background:radial-gradient(circle at 15% 10%,#8a5a2b33,transparent 30%),radial-gradient(circle at 90% 85%,#6b3f1a44,transparent 35%),radial-gradient(ellipse at center,#f1ddb8 45%,#c99f6a);box-shadow:inset 0 0 40px #6b3f1a99,0 0 0 10px #6f4527,0 18px 40px #000a;border-radius:4px;color:#4a2a14;font-family:"Playpen Sans Arabic","Aref Ruqaa",cursive;margin:10px}
+.letter .card h2{color:#6b3517;font-size:1.4rem}.letter .card p{line-height:2.4}.letter .card::after{content:"🤎🦋";display:block;margin-top:12px}.letter button{background:#6f4527}
+#b{border-radius:14px;width:calc(100% - 24px);margin:12px auto}
+.f .halo{opacity:1;fill:transparent;stroke:none}.f.next .halo{stroke:#ffd36b;stroke-width:5;fill:#ffe9a8;animation:g2 1s infinite alternate;}
+@keyframes g2{from{opacity:.25}to{opacity:.85}}.mark{opacity:0}.f.seen .mark{opacity:1}
+#mail{touch-action:pan-y pinch-zoom;position:fixed;inset:0;background:#1a0e06f2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px;overflow:auto}
+#mail.on{display:flex}#mail svg{width:100%;flex:none}#env{outline:none;cursor:pointer;max-width:420px}#paper{display:none;max-height:82vh;animation:o .7s ease}.open #env{display:none}#mail.open #paper{display:block}
+#words{font-family:"Playpen Sans Arabic","Aref Ruqaa",cursive;color:#2e1c0a;font-size:15px;line-height:2;white-space:pre-wrap;text-align:right}
+body{isolation:isolate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#2a170ccc,#3a22128c 45%,#1f1008d9),var(--photo) center/cover;pointer-events:none}
+h1{color:#fff3e2;text-shadow:0 2px 10px #000c}.hint{color:#f6e3c8;font-weight:700;text-shadow:0 1px 3px #000,0 0 12px #000b}
+#b{width:72%;max-width:300px}
+:root{--photo:url(photo.jpg)}
+#intro{position:fixed;inset:0;z-index:5;border:0;border-radius:0;padding:0 0 calc(34px + env(safe-area-inset-bottom,0px));width:100%;display:flex;align-items:flex-end;justify-content:center;background:var(--photo) center/cover #000;color:#fff3e2;font:700 1.05rem Tajawal,sans-serif;text-shadow:0 1px 6px #000;transition:opacity .5s,visibility .5s}
+#intro.gone{opacity:0;visibility:hidden}
+#mail.open{justify-content:flex-start}#mail.open #paper{max-height:none;max-width:460px}.sig{margin-top:90px;text-align:left;font-weight:700}
+#words{font-family:"Aref Ruqaa","Playpen Sans Arabic",cursive;font-size:16.5px;line-height:1.95}
+#bf{position:fixed;left:0;top:0;width:64px;height:64px;opacity:0;pointer-events:none;z-index:4;perspective:220px;}
+#bf svg{position:absolute;top:0;height:64px;margin:0;max-width:none}#bf .w{width:34.6px;backface-visibility:visible}
+#bf .l{left:-2.6px;transform-origin:100% 50%}#bf .r{right:-2.6px;transform-origin:0 50%}#bf .r>*:not(defs){transform:scaleX(-1);transform-origin:23px 0}#bf .body{left:0;width:64px!important}
+.f .halo,.f.next .halo{filter:none}.f.next .halo{fill:#ffe9a855;stroke:#ffd36b;stroke-width:4}
+#bf{filter:none}
+</style>
+</head>
+<body>
+<button id="intro" onclick="this.classList.add('gone')"><span style="line-height:2"><span dir="ltr">touch the screen</span><br>ده اخر اللي يكلم حد مجنون</span></button>
+<h1>ندوشتي 🤎🦋</h1>
+<p class="hint">السنة بتخلص بس مينفعش تخلص من غير ما أجيبلك ورد تحفه شبهك،<br>وكل ورده جواها حته مني.</p>
+<svg id="b" viewBox="0 0 360 430" aria-label="بوكيه ورد"></svg>
+<p class="hint" id="count" aria-live="polite"></p>
+<button id="more" hidden>في حاجة كمان…</button>
+<div id="sheet" role="dialog" aria-modal="true"><div class="card"><h2 id="t"></h2><p id="m"></p><button id="x">رجّعني للبوكيه</button></div></div>
+<div id="bf" aria-hidden="true"><svg class="w l" viewBox="-4 0 54 100"><defs><radialGradient id="lg" cx="100%" cy="50%" r="100%"><stop offset="0" stop-color="#8a3406"/><stop offset=".35" stop-color="#f07d12"/><stop offset=".75" stop-color="#ffab2e"/><stop offset="1" stop-color="#d95f08"/></radialGradient></defs><path d="M50 46C38 22 14 2 4 8C-4 16 8 46 22 52C30 56 42 52 50 50Z" fill="url(#lg)" stroke="#140a04" stroke-width="5"/><path d="M50 52C32 52 12 56 12 68C14 86 30 96 40 88C47 80 50 66 50 56Z" fill="url(#lg)" stroke="#140a04" stroke-width="5"/><path d="M49 47L8 12M48 48L10 32M47 49L22 50M30 31L26 12M27 30L7 22M49 54L18 66M48 57L24 84M48 58L40 86M32 60L14 74" stroke="#1c0e06" stroke-width="1.8" fill="none"/><g fill="#fff8ec"><circle cx="6" cy="10" r="1.4"/><circle cx="12" cy="8" r="1.2"/><circle cx="4" cy="17" r="1.1"/><circle cx="8" cy="30" r="1.3"/><circle cx="13" cy="42" r="1.1"/><circle cx="20" cy="51" r="1.2"/><circle cx="13" cy="68" r="1.3"/><circle cx="17" cy="80" r="1.2"/><circle cx="26" cy="89" r="1.3"/><circle cx="36" cy="90" r="1.1"/></g></svg><svg class="w r" viewBox="-4 0 54 100"><defs><radialGradient id="rg" cx="100%" cy="50%" r="100%"><stop offset="0" stop-color="#8a3406"/><stop offset=".35" stop-color="#f07d12"/><stop offset=".75" stop-color="#ffab2e"/><stop offset="1" stop-color="#d95f08"/></radialGradient></defs><path d="M50 46C38 22 14 2 4 8C-4 16 8 46 22 52C30 56 42 52 50 50Z" fill="url(#rg)" stroke="#140a04" stroke-width="5"/><path d="M50 52C32 52 12 56 12 68C14 86 30 96 40 88C47 80 50 66 50 56Z" fill="url(#rg)" stroke="#140a04" stroke-width="5"/><path d="M49 47L8 12M48 48L10 32M47 49L22 50M30 31L26 12M27 30L7 22M49 54L18 66M48 57L24 84M48 58L40 86M32 60L14 74" stroke="#1c0e06" stroke-width="1.8" fill="none"/><g fill="#fff8ec"><circle cx="6" cy="10" r="1.4"/><circle cx="12" cy="8" r="1.2"/><circle cx="4" cy="17" r="1.1"/><circle cx="8" cy="30" r="1.3"/><circle cx="13" cy="42" r="1.1"/><circle cx="20" cy="51" r="1.2"/><circle cx="13" cy="68" r="1.3"/><circle cx="17" cy="80" r="1.2"/><circle cx="26" cy="89" r="1.3"/><circle cx="36" cy="90" r="1.1"/></g></svg><svg class="body" viewBox="0 0 100 100"><path d="M49 38Q42 18 34 14M51 38Q58 18 66 14" stroke="#140a04" stroke-width="1.6" fill="none"/><circle cx="34" cy="14" r="2.2" fill="#140a04"/><circle cx="66" cy="14" r="2.2" fill="#140a04"/><ellipse cx="50" cy="65" rx="3.4" ry="17" fill="#1a0d05"/><ellipse cx="50" cy="47" rx="4.6" ry="8" fill="#241208"/><circle cx="50" cy="38" r="4.2" fill="#140a04"/></svg></div>
+<div id="mail" role="dialog" aria-modal="true"><svg id="env" viewBox="0 0 360 260" role="button" tabindex="0" aria-label="افتحي الجواب"><defs><linearGradient id="kf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b08259"/><stop offset="1" stop-color="#8f6340"/></linearGradient><radialGradient id="wx" cx="35%" cy="30%"><stop offset="0" stop-color="#d6a26c"/><stop offset=".6" stop-color="#95612f"/><stop offset="1" stop-color="#633c1b"/></radialGradient></defs><g transform="rotate(-5 180 130)" style=""><rect x="18" y="30" width="324" height="208" rx="3" fill="url(#kf)"/><path d="M18 238L150 128M342 238L210 128" stroke="#6e4a2c" stroke-opacity=".5" fill="none"/><path d="M18 30L164 156Q180 168 196 156L342 30Z" fill="#a9794f" stroke="#6e4a2c" stroke-opacity=".6" style=""/><path d="M68 30L92 238" fill="none" stroke="#8d6b45" stroke-width="4" stroke-linecap="round"/><path d="M68 30L92 238" fill="none" stroke="#d2b388" stroke-width="2.5" stroke-dasharray="3 3"/><path d="M75 30L99 238" fill="none" stroke="#8d6b45" stroke-width="4" stroke-linecap="round"/><path d="M75 30L99 238" fill="none" stroke="#d2b388" stroke-width="2.5" stroke-dasharray="3 3"/><g transform="translate(62 116) rotate(-9)"><path d="M2 2L10 1L15 2L24 0L35 2L43 4L52 2L59 4L69 4L77 2L86 5L85 14L88 24L88 30L88 42L86 49L87 59L88 69L90 76L87 86L88 95L91 107L88 115L89 123L81 125L73 124L63 125L54 126L48 126L37 125L29 127L22 127L14 128L4 127L4 120L3 110L3 100L3 92L1 82L2 75L4 63L3 56L0 46L-0 38L2 29L2 19L1 9Z" fill="#f6e7bd" stroke="#a98a45" stroke-width="3.5"/><circle cx="14" cy="12" r="4" fill="#6e4a2c"/><g font-family="Caveat,cursive" font-size="19" fill="#2e2418" text-anchor="middle" direction="ltr"><text x="46" y="28">A</text><text x="46" y="47">little</text><text x="46" y="65">some</text><text x="46" y="83">thing</text><text x="46" y="101">for</text><text x="46" y="119">you…</text></g></g><path d="M76 126C50 80 20 120 76 126C110 70 140 100 76 126" fill="none" stroke="#8d6b45" stroke-width="3" stroke-linecap="round"/><path d="M76 126C50 80 20 120 76 126C110 70 140 100 76 126" fill="none" stroke="#d2b388" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M76 126Q40 140 30 175M76 126Q50 128 8 130" fill="none" stroke="#8d6b45" stroke-width="3" stroke-linecap="round"/><path d="M76 126Q40 140 30 175M76 126Q50 128 8 130" fill="none" stroke="#d2b388" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M248 176L214 158" stroke="#7a8a55"/><g fill="#e0659a"><circle cx="214" cy="158" r="5"/><circle cx="219" cy="161" r="4" fill="#ee8fb8"/><circle cx="210" cy="162" r="3.5" fill="#c94a82"/></g><path d="M248 176L230 146" stroke="#7a8a55"/><g fill="#e0659a"><circle cx="230" cy="146" r="5"/><circle cx="235" cy="149" r="4" fill="#ee8fb8"/><circle cx="226" cy="150" r="3.5" fill="#c94a82"/></g><path d="M248 176L248 150" stroke="#7a8a55"/><g fill="#e0659a"><circle cx="248" cy="150" r="5"/><circle cx="253" cy="153" r="4" fill="#ee8fb8"/><circle cx="244" cy="154" r="3.5" fill="#c94a82"/></g><path d="M248 176L262 136" stroke="#7a8a55"/><g fill="#e0659a"><circle cx="262" cy="136" r="5"/><circle cx="267" cy="139" r="4" fill="#ee8fb8"/><circle cx="258" cy="140" r="3.5" fill="#c94a82"/></g><path d="M248 176L276 144" stroke="#7a8a55"/><g fill="#e0659a"><circle cx="276" cy="144" r="5"/><circle cx="281" cy="147" r="4" fill="#ee8fb8"/><circle cx="272" cy="148" r="3.5" fill="#c94a82"/></g><path d="M248 176L236 162" stroke="#7a8a55"/><g fill="#e0659a"><circle cx="236" cy="162" r="5"/><circle cx="241" cy="165" r="4" fill="#ee8fb8"/><circle cx="232" cy="166" r="3.5" fill="#c94a82"/></g><path d="M250 152C270 150 286 162 286 180C290 198 270 212 252 208C232 212 216 198 219 180C216 162 232 148 250 152Z" fill="url(#wx)"/><circle cx="252" cy="180" r="21" fill="none" stroke="#5c3717" stroke-width="2"/><g font-family="Caveat,cursive" fill="#f0cfa0" text-anchor="middle" direction="ltr"><text x="252" y="176" font-size="13">with</text><text x="252" y="192" font-size="19">Love</text></g></g></svg><svg id="paper" viewBox="0 0 360 1300" aria-label="جواب بخط اليد لندوشتي"><defs><radialGradient id="pg" r="70%"><stop offset="0" stop-color="#d3ac72"/><stop offset=".65" stop-color="#bf935a"/><stop offset="1" stop-color="#8a5c2c"/></radialGradient></defs><g style=""><path d="M31 31L46 33L60 33L70 31L90 32L104 30L116 31L130 33L141 31L157 36L174 32L189 32L202 32L213 37L228 34L247 38L257 39L273 38L285 40L303 40L318 36L329 35L327 51L329 71L326 87L329 100L333 118L329 134L333 146L335 162L333 185L327 200L330 215L328 226L329 250L329 264L335 282L331 293L332 312L329 328L335 345L329 362L329 373L334 393L332 409L333 420L332 435L330 451L335 474L331 482L338 502L333 516L335 537L334 549L331 569L331 582L337 595L337 618L336 632L332 645L332 665L334 678L339 697L339 710L335 728L336 740L335 755L335 778L340 791L336 805L333 820L339 841L336 856L339 872L338 888L336 904L335 918L339 936L336 954L339 967L334 982L336 999L338 1017L339 1032L337 1047L340 1065L337 1081L342 1096L343 1114L339 1126L336 1145L343 1158L341 1176L341 1187L342 1207L341 1221L341 1240L341 1256L337 1268L325 1270L310 1270L298 1266L282 1267L266 1266L253 1265L238 1264L225 1266L211 1266L195 1268L179 1264L166 1264L151 1266L138 1261L125 1261L110 1262L96 1265L83 1261L69 1262L52 1259L39 1261L28 1264L25 1243L27 1224L21 1212L25 1192L25 1182L23 1162L22 1145L28 1130L28 1118L26 1096L29 1082L24 1064L29 1050L23 1033L22 1018L25 999L28 987L22 969L24 956L28 934L24 917L30 902L27 888L27 872L28 852L28 838L26 822L25 807L26 790L28 775L23 756L26 745L30 726L23 712L26 694L29 678L27 664L26 644L30 626L26 615L24 599L29 580L26 566L31 545L27 532L28 514L25 500L30 480L26 470L30 452L24 436L32 422L30 399L31 384L30 373L30 351L27 341L26 322L28 302L30 285L26 272L25 253L30 242L32 221L29 207L30 192L33 175L26 161L27 144L30 130L30 112L28 95L28 81L30 59L28 45Z" fill="url(#pg)" stroke="#3a2008" stroke-width="3.5"/><path d="M31 31L46 33L60 33L70 31L90 32L104 30L116 31L130 33L141 31L157 36L174 32L189 32L202 32L213 37L228 34L247 38L257 39L273 38L285 40L303 40L318 36L329 35L327 51L329 71L326 87L329 100L333 118L329 134L333 146L335 162L333 185L327 200L330 215L328 226L329 250L329 264L335 282L331 293L332 312L329 328L335 345L329 362L329 373L334 393L332 409L333 420L332 435L330 451L335 474L331 482L338 502L333 516L335 537L334 549L331 569L331 582L337 595L337 618L336 632L332 645L332 665L334 678L339 697L339 710L335 728L336 740L335 755L335 778L340 791L336 805L333 820L339 841L336 856L339 872L338 888L336 904L335 918L339 936L336 954L339 967L334 982L336 999L338 1017L339 1032L337 1047L340 1065L337 1081L342 1096L343 1114L339 1126L336 1145L343 1158L341 1176L341 1187L342 1207L341 1221L341 1240L341 1256L337 1268L325 1270L310 1270L298 1266L282 1267L266 1266L253 1265L238 1264L225 1266L211 1266L195 1268L179 1264L166 1264L151 1266L138 1261L125 1261L110 1262L96 1265L83 1261L69 1262L52 1259L39 1261L28 1264L25 1243L27 1224L21 1212L25 1192L25 1182L23 1162L22 1145L28 1130L28 1118L26 1096L29 1082L24 1064L29 1050L23 1033L22 1018L25 999L28 987L22 969L24 956L28 934L24 917L30 902L27 888L27 872L28 852L28 838L26 822L25 807L26 790L28 775L23 756L26 745L30 726L23 712L26 694L29 678L27 664L26 644L30 626L26 615L24 599L29 580L26 566L31 545L27 532L28 514L25 500L30 480L26 470L30 452L24 436L32 422L30 399L31 384L30 373L30 351L27 341L26 322L28 302L30 285L26 272L25 253L30 242L32 221L29 207L30 192L33 175L26 161L27 144L30 130L30 112L28 95L28 81L30 59L28 45Z" fill="none" stroke="#5a3410" stroke-width="12" stroke-opacity=".3"/></g><image x="35" y="125" width="294" height="372" href="img2.webp"/><g transform="translate(66 1190) scale(.65)" fill="none" stroke="#3b2a18" stroke-width="1.4" stroke-linecap="round"><path d="M-22-8C-30-40 30-40 22-8C20 14-20 14-22-8ZM-20-16C-8 2 12 4 22-12M-14-24C-6-6 14-6 16-24M-8-26C-10-34 10-36 10-27C10-18-8-20-4-28C0-32 6-29 3-26M-10 9L-18 22L-2 13L0 26L4 13L18 20L10 8M0 14Q6 55-8 96M2 52Q14 40 30 40Q24 58 2 52M-1 68Q-16 54-30 58Q-20 74-1 68"/></g><path d="M205 0C215 30 255 20 262 52C272 82 300 88 355 58" fill="none" stroke="#8d6b45" stroke-width="4" stroke-linecap="round"/><path d="M205 0C215 30 255 20 262 52C272 82 300 88 355 58" fill="none" stroke="#d2b388" stroke-width="2.5" stroke-dasharray="3 3"/><g transform="translate(300 1220)"><circle r="27" fill="#c22a22"/><circle r="20" fill="none" stroke="#8e140f" stroke-width="2"/><path d="M-8-5C-8-16 8-16 8-5C8 4-8 4-8-5M-4-7Q0-2 4-8M0 3V16M0 11Q-7 6-9 10Q-5 14 0 11" fill="none" stroke="#f0837a" stroke-width="1.3"/></g></svg><button id="back">رجّعني للبوكيه</button></div>
+<script>
+const F=[
+[180,75,'r','#fbe3ea','#e9a9bd',"يوم ٢٣ ديسمبر دخلت Two Stranger وأنا فاكر هكلم حد غريب بالصدفه… بس كنتي بالنسبالي احلي صدفه🤎"],
+[96,108,'d','#ffb3c7','#f06a94',"ممكن غيري يعتبره كلام ف شات بس حنيتك بتوصلني ف الشات بجد، متبطليش تبقي حنينه حتي علي نفسك ي عيوني🥺"],
+[264,108,'s','#ffd85a','#f2a516',"ضحكتك ي ندوشتي تحفففه\nوكمان عيونك وملامحك بجد بتوه فيكي😍"],
+[60,192,'t','#c3a5f5','#8a5fd1',"أول مرة سمعت صوتك ف الكول فضلت مش مستوعب، بجد اي الصوت اللي يجنن دهههه"],
+[180,168,'r','#f2566b','#a8142f',"فاكره اول مره بعتي استيكر القطة وهي بتبوس القط على خده؟ وقتها حسيت ببوستك الدافيه علي خدي☺️"],
+[300,192,'t','#ffab8a','#e8603c',"ولما حضنا بعض ف الشات حسيت بدفاكي كأنك ف حضني بجد🫂"],
+[126,240,'r','#ff9db5','#d63c6e',"وحتى «لا» بتاعتك اللي بتقوليها كتيييير موووت… بقيت بحبها بس قللي منها شوية عشان خاطري😂"]];
+let n=0;const b=document.getElementById('b');b.setAttribute('viewBox','0 0 360 430');
+let h='<image width="360" height="430" href="img3.webp"/>';
+[[180,72],[105,112],[255,112],[68,192],[180,165],[292,192],[128,242]].forEach((p,i)=>h+=`<g class="f" data-i="${i}" role="button" aria-label="وردة" transform="translate(${p[0]} ${p[1]})"><circle class="halo" r="32"/><text class="mark" x="14" y="28" font-size="18">🤎</text></g>`);
+b.innerHTML=h;
+const $=id=>document.getElementById(id),num=n=>n.toLocaleString('ar-EG');
+const flowers=[...b.querySelectorAll('.f')];
+function count(){flowers.forEach((g,i)=>{g.classList.toggle('seen',i<n);g.classList.toggle('next',i===n);g.setAttribute('tabindex',i<=n?0:-1)});$('count').textContent=n<F.length?'دوسي على الوردة اللي بتنور ✨':'البوكيه كله فتّح 💐';$('more').hidden=n<F.length}
+function show(t,m,l){$('sheet').classList.toggle('letter',!!l);$('t').textContent=t;$('m').textContent=m;$('sheet').classList.add('on');$('x').focus()}
+flowers.forEach((g,i)=>{const go=()=>{if(i>n)return;if(i===n)n++;count();show('',F[i][5])};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+const fly=(()=>{const f=$('bf'),[L,R]=f.querySelectorAll('.w');let x=-60,y=innerHeight*.6,from,to,start=0,dur=0,ph=0,last=0,on=false,target=null;
+function tick(t){if(!on)return;const dt=Math.min(40,t-last);last=t;const k=Math.min(1,(t-start)/dur),e=k*k*(3-2*k),g=target(),amp=Math.sin(Math.PI*k);
+const nx=from[0]+(g[0]-from[0])*e+Math.sin(k*Math.PI*3)*innerWidth*.28*amp,ny=from[1]+(g[1]-from[1])*e+Math.sin(k*Math.PI*5)*70*amp+Math.sin(t/90)*7*amp;
+const ang=k<1?Math.max(-40,Math.min(40,(nx-x)*7)):14;x=nx;y=ny;ph+=dt*(k<1?.03+.006*Math.sin(t/300):.0042);
+const w=Math.sin(ph+.6*Math.sin(ph)),glide=k<1&&Math.sin(t/420)>.86,a=glide?14:k<1?40+36*w:28+26*w;L.style.transform=`rotateY(${a}deg)`;R.style.transform=`rotateY(${-a}deg)`;
+f.style.transform=`translate(${x-32}px,${y-32}px) rotate(${ang}deg)`;requestAnimationFrame(tick)}
+return{to(fn,d){const t=performance.now();target=fn;from=[x,y];start=last=t;dur=d;f.style.opacity=1;if(!on){on=true;requestAnimationFrame(tick)}},hide(){on=false;f.style.opacity=0}}})();
+const onMore=()=>{const r=$('more').getBoundingClientRect();return[r.right+16,r.top+16]},onEnv=()=>{const r=$('env').getBoundingClientRect();return[r.left+r.width*.8,r.top+r.height*.22]};
+let flown=false;$('x').onclick=()=>{$('sheet').classList.remove('on');if(n===F.length&&!flown){flown=true;$('more').scrollIntoView({block:'nearest'});fly.to(onMore,3800)}};
+$('more').addEventListener('click',()=>fly.to(onEnv,2400));$('env').addEventListener('click',()=>fly.hide());
+$('back').addEventListener('click',()=>{if(flown)fly.to(onMore,1800)});
+
+const mail=$('mail');$('more').onclick=()=>{mail.className='on';$('env').focus()};
+function fit(){const P=$('paper'),H=668;let r=5;const j=()=>(r=(r*16807)%2147483647)/2147483647*6-3;
+const c=[[30,30],[330,38],[340,H-30],[24,H-40],[30,30]];let d='';for(let k=0;k<4;k++){const [x,y]=c[k],[u,v]=c[k+1],m=Math.ceil(Math.max(Math.abs(u-x),Math.abs(v-y))/15);for(let i=0;i<m;i++)d+=(d?'L':'M')+(x+(u-x)*i/m+j()).toFixed(0)+' '+(y+(v-y)*i/m+j()).toFixed(0)}
+P.setAttribute('viewBox','0 0 360 '+H);P.querySelectorAll('path').forEach(e=>{if(/url\(#pg\)/.test(e.getAttribute('fill'))||e.getAttribute('stroke-width')==='12')e.setAttribute('d',d+'Z')});
+P.querySelectorAll(':scope>g[transform]').forEach(g=>g.setAttribute('transform',g.querySelector('circle')?`translate(300 ${H-80})`:`translate(66 ${H-110}) scale(.65)`))}
+const open_=()=>{mail.className='on open';const top=()=>{fit();mail.scrollTop=0};top();document.fonts.ready.then(top);$('back').focus({preventScroll:true})};$('env').onclick=open_;$('env').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open_()}};
+$('back').onclick=()=>mail.className='';
+count();
+</script>
+</body>
+</html>
